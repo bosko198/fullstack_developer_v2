@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dealerships</h2>
+<form method="get" action="{% url 'dealer_list' %}">
+  <select name="state" class="form-select">
+    <option value="">Show All</option>
+    <option value="CA">California</option>
+    <option value="NY">New York</option>
+    <!-- Add more states -->
+  </select>
+  <button type="submit" class="btn btn-primary mt-2">Filter</button>
+</form>
+
+<table class="table mt-3">
+  <thead>
+    <tr><th>Name</th><th>City</th><th>State</th><th>Action</th></tr>
+  </thead>
+  <tbody>
+    {% for dealer in dealers %}
+    <tr>
+      <td>{{ dealer.name }}</td>
+      <td>{{ dealer.city }}</td>
+      <td>{{ dealer.state }}</td>
+      <td><a href="{% url 'dealer_detail' dealer.id %}" class="btn btn-info">View</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

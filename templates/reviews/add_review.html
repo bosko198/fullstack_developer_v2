@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Write a Review for {{ dealer.name }}</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label for="review" class="form-label">Review</label>
+    <textarea name="review" class="form-control"></textarea>
+  </div>
+  <div class="mb-3">
+    <label for="purchase_date" class="form-label">Purchase Date</label>
+    <input type="date" name="purchase_date" class="form-control">
+  </div>
+  <div class="mb-3">
+    <label for="car_make" class="form-label">Car Make</label>
+    <select name="car_make" class="form-select">
+      {% for make in car_makes %}
+      <option value="{{ make.name }}">{{ make.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label for="car_model" class="form-label">Car Model</label>
+    <select name="car_model" class="form-select">
+      {% for model in car_models %}
+      <option value="{{ model.name }}">{{ model.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label for="car_year" class="form-label">Car Year</label>
+    <input type="number" name="car_year" class="form-control">
+  </div>
+  <div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" name="purchase" id="purchase">
+    <label class="form-check-label" for="purchase">I purchased a car here</label>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit Review</button>
+</form>
+{% endblock %}

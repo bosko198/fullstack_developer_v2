@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ dealer.name }}</h2>
+<p>{{ dealer.city }}, {{ dealer.state }}</p>
+
+<h3>Reviews</h3>
+{% for review in reviews %}
+<div class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title">{{ review.name }}</h5>
+    <p class="card-text">{{ review.review }}</p>
+    <small class="text-muted">{{ review.time }}</small>
+  </div>
+</div>
+{% empty %}
+<p>No reviews yet.</p>
+{% endfor %}
+
+{% if user.is_authenticated %}
+<a href="{% url 'add_review' dealer.id %}" class="btn btn-success">Write a Review</a>
+{% endif %}
+{% endblock %}
